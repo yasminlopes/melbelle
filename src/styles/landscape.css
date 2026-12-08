@@ -1,0 +1,124 @@
+@media (max-height: 480px) and (orientation: landscape) {
+  #title {
+    --o: 3px;
+    inset: 18px auto auto max(20px, env(safe-area-inset-left));
+    gap: 8px;
+    font-size: 26px;
+  }
+  #girls {
+    inset-block-end: 12px;
+    gap: 48px;
+    font-size: 16px;
+  }
+  #girls button {
+    --p: 6px;
+    height: 52px;
+    min-width: 112px;
+  }
+  #counter {
+    inset: 12px auto auto max(12px, env(safe-area-inset-left));
+    margin: 0;
+    padding: 8px 12px 12px;
+    font-size: 15px;
+  }
+  #counter svg {
+    width: 24px;
+    height: 24px;
+  }
+  #menu {
+    inset: 0 max(12px, env(safe-area-inset-right)) 0 auto;
+    flex-direction: column;
+    gap: 10px;
+  }
+  #menu button {
+    --p: 6px;
+    width: 60px;
+    height: 60px;
+  }
+  #menu svg {
+    width: 36px;
+    height: 36px;
+  }
+  #studio {
+    inset: 0 max(12px, env(safe-area-inset-right)) 0 auto;
+    height: fit-content;
+    margin: auto 0;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+  }
+  #palette {
+    grid-template-columns: repeat(2, 42px);
+    gap: 6px;
+  }
+  #palette button {
+    height: 38px;
+  }
+  #done {
+    width: 90px;
+    height: 50px;
+  }
+  #done svg {
+    width: 28px;
+    height: 28px;
+  }
+  #tools {
+    inset: 0 auto 0 max(10px, env(safe-area-inset-left));
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+  }
+  #tools button {
+    width: 48px;
+    height: 48px;
+  }
+  #tools svg {
+    width: 28px;
+    height: 28px;
+  }
+  #find {
+    margin: 0;
+  }
+  #gallery {
+    grid-template: repeat(2, 1fr) / repeat(5, 1fr);
+    gap: 8px;
+    padding: 10px 12px 10px 74px;
+  }
+  #gallery button {
+    padding: 8px 6px 12px;
+  }
+  #numbers {
+    --size: 46px;
+    inset: 0 0 0 auto;
+    padding: 10px max(10px, env(safe-area-inset-right)) 10px 10px;
+    grid-template-columns: repeat(3, var(--size));
+    align-content: center;
+  }
+  #challenge {
+    inset-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
+    font-size: 13px;
+  }
+  #card {
+    width: min(560px, calc(100% - 32px));
+    grid-template-columns: auto 1fr;
+    gap: 8px 22px;
+    padding: 18px 24px 26px;
+  }
+  #card figure {
+    grid-row: 1 / 4;
+    flex-wrap: wrap;
+    align-self: center;
+    max-width: 170px;
+  }
+  #card img {
+    width: 84px;
+    height: 84px;
+  }
+  #card h2 {
+    font-size: 15px;
+  }
+  #start {
+    height: 58px;
+    align-self: end;
+  }
+}

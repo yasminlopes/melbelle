@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#bfe8f7" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icon.png" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+    <title>Melbelle</title>
+    <meta name="description" content="Um jardim de cubinhos pra colher flores, pintar e brincar." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Melbelle" />
+    <meta property="og:description" content="Um jardim de cubinhos pra colher flores, pintar e brincar." />
+    <meta property="og:image" content="https://%VITE_VERCEL_PROJECT_PRODUCTION_URL%/capa.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/src/styles/index.css" />
+  </head>
+  <body data-mode="choose">
+    <canvas id="garden" role="img" aria-label="Duas meninas num jardim. Toque no chão pra andar e colher as flores."></canvas>
+    <div id="counter">
+      <svg data-icon="flower"></svg><b aria-label="Flores">0</b><svg data-icon="crown"></svg><b aria-label="Recorde">0</b>
+    </div>
+    <h1 id="title" aria-label="Melbelle no jardim">
+      <span aria-hidden="true"><i>M</i><i>E</i><i>L</i><i>B</i><i>E</i><i>L</i><i>L</i><i>E</i></span
+      ><small aria-hidden="true">no jardim</small>
+    </h1>
+    <div id="girls"></div>
+    <div id="challenge">
+      <button type="button" id="leave" aria-label="Sair do desafio"><svg data-icon="back"></svg></button>
+      <div id="goals" aria-live="polite"></div>
+      <div id="stars"><svg data-icon="star"></svg><b>0</b></div>
+      <div id="hearts" aria-hidden="true"><svg data-icon="heart"></svg><svg data-icon="heart"></svg><svg data-icon="heart"></svg></div>
+      <div id="clock" aria-hidden="true"></div>
+    </div>
+    <div id="card">
+      <figure></figure>
+      <h2></h2>
+      <p></p>
+      <button type="button" id="start">Vamos!</button>
+    </div>
+    <div id="paint">
+      <canvas role="img" aria-label="Desenho pra pintar por número"></canvas>
+      <div id="tools">
+        <button type="button" id="back" aria-label="Voltar"><svg data-icon="back"></svg></button>
+        <button type="button" id="find" aria-label="Achar o que falta"><svg data-icon="find"></svg></button>
+        <button type="button" id="fit" aria-label="Ver o desenho inteiro"><svg data-icon="fit"></svg></button>
+      </div>
+      <div id="gallery" role="group" aria-label="Escolha um desenho"></div>
+      <div id="numbers" role="group" aria-label="Cores numeradas"></div>
+    </div>
+    <nav id="menu">
+      <button type="button" data-go="choose" aria-label="Trocar de personagem"><svg data-icon="choose"></svg></button>
+      <button type="button" data-go="dress" aria-label="Colorir os vestidos"><svg data-icon="dress"></svg></button>
+      <button type="button" data-go="paint" aria-label="Pintar desenhos"><svg data-icon="paint"></svg></button>
+      <button type="button" id="dare" aria-label="Modo desafio"><svg data-icon="star"></svg></button>
+    </nav>
+    <div id="studio">
+      <div id="palette" role="group" aria-label="Cores"></div>
+      <button type="button" id="done" aria-label="Pronto"><svg data-icon="done"></svg></button>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

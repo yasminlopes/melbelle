@@ -1,0 +1,10 @@
+{
+  "name": "Melbelle",
+  "short_name": "Melbelle",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "display": "fullscreen",
+  "background_color": "#bfe8f7",
+  "theme_color": "#bfe8f7",
+  "icons": [{ "src": "/icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }]
+}

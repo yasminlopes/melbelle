@@ -1,0 +1,140 @@
+body:not([data-challenge='off']) :is(#counter, #menu),
+body[data-challenge='off'] #challenge,
+body:not([data-challenge='card']) #card {
+  opacity: 0;
+  visibility: hidden;
+}
+#challenge {
+  position: fixed;
+  inset: max(14px, env(safe-area-inset-top)) 12px auto;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  justify-items: center;
+  gap: 10px 7px;
+  color: var(--ink);
+  font:
+    400 clamp(11px, 3.2vw, 16px) 'Press Start 2P',
+    system-ui,
+    sans-serif;
+  pointer-events: none;
+}
+#leave {
+  pointer-events: auto;
+  width: min(56px, 13vw);
+  height: 56px;
+  padding-bottom: 4px;
+  background: #fff;
+  box-shadow: inset 0 -5px #eadfe4;
+}
+#leave svg {
+  width: 30px;
+  height: 30px;
+}
+#goals,
+#stars {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 6px min(12px, 2.4vw) 10px;
+  background: #fff;
+  box-shadow: inset 0 -5px #eadfe4;
+}
+#goals span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+#goals img {
+  width: clamp(30px, 8.5vw, 44px);
+  height: clamp(30px, 8.5vw, 44px);
+}
+#goals .complete {
+  color: #3f9438;
+}
+#stars svg {
+  width: 24px;
+  height: 24px;
+}
+#stars b {
+  font-weight: 400;
+}
+#hearts,
+#clock {
+  grid-column: 1 / -1;
+}
+#hearts {
+  display: flex;
+  gap: 8px;
+}
+#hearts[hidden],
+#clock[hidden] {
+  display: none;
+}
+#hearts svg {
+  width: 34px;
+  height: 30px;
+  shape-rendering: crispEdges;
+  transition:
+    opacity 0.3s,
+    scale 0.3s;
+}
+#hearts .lost {
+  opacity: 0.35;
+  scale: 0.7;
+  filter: grayscale(1);
+}
+#clock {
+  width: min(320px, 80%);
+  height: 24px;
+  background: linear-gradient(90deg, #ff9233 var(--left, 100%), #fff 0);
+  box-shadow: inset 0 0 0 4px #fff;
+}
+#card {
+  --p: 10px;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(360px, calc(100% - 32px));
+  height: fit-content;
+  padding: 26px 22px 30px;
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  text-align: center;
+  color: var(--ink);
+  background: #fff;
+  box-shadow: inset 0 -10px #eadfe4;
+  font:
+    400 12px/1.7 'Press Start 2P',
+    system-ui,
+    sans-serif;
+}
+#card figure {
+  display: flex;
+  justify-content: center;
+}
+#card img {
+  width: 108px;
+  height: 108px;
+}
+#card h2 {
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.7;
+  text-wrap: balance;
+}
+#card p:empty {
+  display: none;
+}
+#start {
+  --p: 8px;
+  min-width: 190px;
+  height: 68px;
+  padding-bottom: 6px;
+  font-size: 18px;
+  color: #fff;
+  background: #57b84f;
+  box-shadow: inset 0 -8px #3f9438;
+}

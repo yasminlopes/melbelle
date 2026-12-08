@@ -1,0 +1,71 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: #bfe8f7;
+  overscroll-behavior: none;
+}
+body {
+  --ink: #4a2c3a;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  outline: 0;
+  touch-action: none;
+  cursor: pointer;
+}
+
+button,
+#studio,
+#counter,
+#goals,
+#stars,
+#clock,
+#card {
+  --p: 5px;
+  --e: calc(100% - var(--p));
+  clip-path: polygon(
+    0 var(--p),
+    var(--p) var(--p),
+    var(--p) 0,
+    var(--e) 0,
+    var(--e) var(--p),
+    100% var(--p),
+    100% var(--e),
+    var(--e) var(--e),
+    var(--e) 100%,
+    var(--p) 100%,
+    var(--p) var(--e),
+    0 var(--e)
+  );
+}
+button {
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+  touch-action: manipulation;
+}
+button:active {
+  scale: 0.92;
+}
+button:focus-visible {
+  box-shadow: inset 0 0 0 4px var(--ink);
+  outline: 0;
+}
+button svg {
+  display: block;
+  margin: auto;
+  shape-rendering: crispEdges;
+}

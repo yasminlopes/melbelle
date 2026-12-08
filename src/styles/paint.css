@@ -1,0 +1,90 @@
+#paint {
+  position: fixed;
+  inset: 0;
+  background: #fdf3e4;
+}
+#tools {
+  position: absolute;
+  inset: max(14px, env(safe-area-inset-top)) 12px auto;
+  display: flex;
+  gap: min(8px, 1.4vw);
+  pointer-events: none;
+}
+#tools button {
+  pointer-events: auto;
+  width: min(56px, 12vw);
+  height: min(56px, 12vw);
+  padding-bottom: 4px;
+  background: #fff;
+  box-shadow: inset 0 -5px #eadfe4;
+}
+#tools svg {
+  width: min(32px, 7vw);
+  height: min(32px, 7vw);
+}
+#find {
+  margin-left: auto;
+}
+#gallery {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  gap: 10px;
+  max-width: 760px;
+  margin: auto;
+  padding: calc(max(14px, env(safe-area-inset-top)) + 68px) 12px max(18px, env(safe-area-inset-bottom));
+}
+#gallery button {
+  --p: 8px;
+  min-height: 0;
+  padding: 10px 8px 14px;
+  background: #fff;
+  box-shadow: inset 0 -7px #eadfe4;
+}
+#gallery canvas {
+  position: static;
+  display: block;
+  object-fit: contain;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+#paint[data-view='gallery'] :is(#find, #fit, #numbers),
+#paint[data-view='drawing'] #gallery {
+  display: none;
+}
+#paint[data-view='gallery'] > canvas {
+  visibility: hidden;
+}
+#numbers {
+  --size: 50px;
+  position: absolute;
+  inset: auto 0 0;
+  padding: 12px 10px max(18px, env(safe-area-inset-bottom));
+  background: #fdf3e4;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, var(--size));
+  justify-content: center;
+  gap: 7px;
+}
+#numbers[hidden] {
+  display: none;
+}
+#numbers button {
+  pointer-events: auto;
+  height: var(--size);
+  padding-bottom: 5px;
+  font:
+    400 14px 'Press Start 2P',
+    system-ui,
+    sans-serif;
+  background: linear-gradient(90deg, #57b84f var(--done), #fff8 0) 0 100% / 100% 7px no-repeat var(--color);
+  box-shadow: inset 0 0 0 2px #4a2c3a2e;
+}
+#numbers button[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 5px var(--ink);
+}
+#numbers button:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
