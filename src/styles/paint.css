@@ -5,6 +5,7 @@
 }
 #tools {
   position: absolute;
+  z-index: 1;
   inset: max(14px, env(safe-area-inset-top)) 12px auto;
   display: flex;
   gap: min(8px, 1.4vw);
