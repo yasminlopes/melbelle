@@ -14,12 +14,13 @@ const COLORS = {
   Marrom: 0x8d5a3b,
 };
 
-export function createPalette() {
+export function createPalette(onPick: (color: number) => void) {
   let selected = COLORS.Rosa;
   const buttons = Object.entries(COLORS).map(([name, color]) => {
     const button = createButton(() => {
       selected = color;
       for (const other of buttons) other.ariaPressed = String(other === button);
+      onPick(color);
     });
     button.ariaLabel = name;
     button.ariaPressed = String(color === selected);

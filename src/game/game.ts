@@ -24,6 +24,7 @@ import { createGirls, type Girl } from './girls.ts';
 import type { Mode } from './mode.ts';
 import { createScore } from './score.ts';
 import { createStage } from './stage.ts';
+import { createWardrobe } from './wardrobe.ts';
 
 const PICK_DISTANCE = 20;
 const CAREFUL_DISTANCE = 13;
@@ -45,7 +46,8 @@ export function createGame(names: string[]) {
   const meshes = kinds.map(({ mesh }) => mesh);
   const pictures = takePictures(stage.renderer, meshes);
   const bouquet = createBouquet(meshes);
-  const palette = createPalette();
+  const wardrobe = createWardrobe(girls);
+  const palette = createPalette(dyeClothes);
   const score = createScore();
   const posingSpot = new Vector3();
   let mode: Mode = 'choose';
@@ -139,6 +141,12 @@ export function createGame(names: string[]) {
     playParty();
   }
 
+  function dyeClothes(color: number) {
+    wardrobe.dye(color);
+    playNote(2);
+    playNote(4, 0.1);
+  }
+
   function touchGirl(raycaster: Raycaster) {
     const [hit] = raycaster.intersectObjects(
       girls.all.flatMap(({ doll }) => doll.meshes),
@@ -150,10 +158,8 @@ export function createGame(names: string[]) {
       play(girl);
       return;
     }
-    const fabric = girl.doll.getFabric(hit.object, hit.instanceId!);
-    if (!fabric) return;
-    girls.dress(girl, { [fabric]: palette.getColor() });
-    playNote(Object.keys(girl.clothes).indexOf(fabric));
+    wardrobe.select(girl, girl.doll.getFabric(hit.object, hit.instanceId!));
+    dyeClothes(palette.getColor());
   }
 
   function isOnLeader({ clientX, clientY }: PointerEvent) {
@@ -233,6 +239,7 @@ export function createGame(names: string[]) {
         playNote(3);
         setMode(button.dataset.go as Mode);
         if (mode === 'paint') painter.open(isEasy());
+        if (mode === 'dress') wardrobe.select(girls.getLeader());
       });
     }
     onClick(find('#done'), () => play(girls.getLeader()));
